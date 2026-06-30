@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: font1;
+  src: url(../public/Lausanne-300.woff2);
+}
+@font-face {
+  font-family: font2;
+  src: url(../public/Lausanne-500.woff2);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  overflow-x: clip;
+  scrollbar-width: thin;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8a8a8a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.moveX{
+  animation-name: moveAnimation;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes moveAnimation{
+  from{
+    transform: translateX(0);
+
+  }
+
+  to{
+    transform: translateX(-100%);
+  }
+
+}
+
+.moveLink{
+  opacity: 0;
+  transition:all ease 0.3s;
+
+}
+
+.link:hover .moveLink{
+  opacity:1;
+}
+
+.creative-word {
+  background: linear-gradient(95deg, #d8ff35 0%, #d8ff35 35%, #000000 65%, #000000 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(216, 255, 53, 0.3);
+  animation: creativeWordColor 5s ease-in-out infinite;
+}
+
+@keyframes creativeWordColor {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.creative-draw {
+  overflow: visible;
+  transform: translate(-50%, -46%) rotate(-3deg);
+}
+
+.creative-draw-line,
+.creative-draw-dot-path {
+  fill: none;
+  stroke: #d8ff35;
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.creative-draw-line {
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: creativeDrawLine 3.8s ease-in-out infinite;
+}
+
+.creative-draw-dot-path {
+  opacity: 0;
+}
+
+.creative-draw-dot {
+  fill: #d8ff35;
+  offset-path: path("M 183 45 A 88 34 0 1 1 7 45 A 88 34 0 1 1 183 45");
+  offset-rotate: 0deg;
+  animation: creativeDrawDot 3.8s ease-in-out infinite;
+}
+
+.japan-hero-mist {
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.14) 34%, transparent 62%),
+    linear-gradient(78deg, transparent 12%, rgba(255, 202, 212, 0.12) 48%, transparent 76%);
+  filter: blur(18px);
+  opacity: 0.7;
+  transform: translateX(-16%);
+  animation: japanMist 14s ease-in-out infinite alternate;
+}
+
+.japan-hero-light {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(255, 202, 212, 0.34), transparent 18%),
+    radial-gradient(circle at 72% 64%, rgba(163, 214, 255, 0.22), transparent 22%);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: japanLight 9s ease-in-out infinite alternate;
+}
+
+.japan-text-overlay {
+  background-color: #050506;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-position: center 52%, center;
+  background-repeat: no-repeat;
+  background-size: min(110vw, 74rem) auto, 100% 100%;
+  -webkit-text-stroke: clamp(1px, 0.18vw, 2.5px) rgba(255, 226, 234, 0.42);
+  filter: drop-shadow(0 20px 55px rgba(0, 0, 0, 0.48));
+}
+
+.japan-petals {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.japan-petals span {
+  position: absolute;
+  top: -10vh;
+  width: 14px;
+  height: 10px;
+  border-radius: 999px 999px 999px 0;
+  background: rgba(255, 202, 212, 0.82);
+  box-shadow: 0 0 18px rgba(255, 202, 212, 0.45);
+  transform: rotate(18deg);
+  animation: japanPetalFall 13s linear infinite;
+}
+
+.japan-petals span:nth-child(1) {
+  left: 8%;
+  animation-delay: -2s;
+  animation-duration: 12s;
+}
+
+.japan-petals span:nth-child(2) {
+  left: 24%;
+  width: 11px;
+  height: 8px;
+  animation-delay: -7s;
+  animation-duration: 15s;
+}
+
+.japan-petals span:nth-child(3) {
+  left: 43%;
+  animation-delay: -4s;
+  animation-duration: 11s;
+}
+
+.japan-petals span:nth-child(4) {
+  left: 61%;
+  width: 16px;
+  height: 11px;
+  animation-delay: -9s;
+  animation-duration: 16s;
+}
+
+.japan-petals span:nth-child(5) {
+  left: 78%;
+  animation-delay: -1s;
+  animation-duration: 13s;
+}
+
+.japan-petals span:nth-child(6) {
+  left: 92%;
+  width: 10px;
+  height: 7px;
+  animation-delay: -6s;
+  animation-duration: 14s;
+}
+
+.apply-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.apply-panel::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes creativeDrawLine {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes creativeDrawDot {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+
+  55% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes japanMist {
+  from {
+    transform: translateX(-18%) translateY(1%);
+  }
+
+  to {
+    transform: translateX(16%) translateY(-2%);
+  }
+}
+
+@keyframes japanLight {
+  from {
+    transform: scale(1) translateY(0);
+    opacity: 0.52;
+  }
+
+  to {
+    transform: scale(1.08) translateY(-2%);
+    opacity: 0.84;
+  }
+}
+
+@keyframes japanPetalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(-18vw, 116vh, 0) rotate(460deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative-word {
+    animation: none;
+  }
+
+  .creative-draw-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .creative-draw-dot {
+    animation: none;
+    opacity: 0;
+  }
+
+  .japan-hero-mist,
+  .japan-hero-light,
+  .japan-petals span {
+    animation: none;
+  }
+}
